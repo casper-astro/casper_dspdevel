@@ -7,7 +7,7 @@ import numpy as np
 vu = VUnit.from_argv()
 vu.add_vhdl_builtins()
 script_dir = dirname(__file__)
-
+print(script_dir)
 # XPM Library compile
 lib_xpm = vu.add_library("xpm")
 lib_xpm.add_source_files(join(script_dir, "../xilinx/xpm_vhdl/src/xpm/xpm_VCOMP.vhd"))

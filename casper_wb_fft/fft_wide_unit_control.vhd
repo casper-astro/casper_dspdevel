@@ -35,9 +35,10 @@
 --              
 --
 
-library IEEE, common_pkg_lib, casper_ram_lib, casper_fifo_lib;
+library IEEE, casper_wb_fft_lib, common_pkg_lib, casper_ram_lib, casper_fifo_lib;
 use IEEE.std_logic_1164.ALL;
 use IEEE.numeric_std.ALL;
+use casper_wb_fft_lib.dp_stream_pkg.ALL;
 use common_pkg_lib.common_pkg.ALL;
 use casper_ram_lib.common_ram_pkg.ALL;
 use work.fft_gnrcs_intrfcs_pkg.ALL;

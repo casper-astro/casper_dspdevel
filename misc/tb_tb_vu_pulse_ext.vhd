@@ -4,44 +4,45 @@ use common_pkg_lib.common_pkg.all;
 context vunit_lib.vunit_context;
 
 entity tb_tb_vu_pulse_ext is
-    GENERIC(
-        g_extension : NATURAL;
-        runner_cfg	: string
-    );
+  generic (
+    g_extension : natural;
+    runner_cfg : string
+  );
 end tb_tb_vu_pulse_ext;
 
 architecture tb of tb_tb_vu_pulse_ext is
 
-    SIGNAL rst      	: STD_LOGIC := '0';
-	SIGNAL clk      	: STD_LOGIC;
-	SIGNAL tb_end   	: STD_LOGIC;
-	SIGNAL test_msg     : STRING(1 to 80);
-	SIGNAL test_pass	: BOOLEAN;
+  signal rst : std_logic := '0';
+  signal clk : std_logic;
+  signal tb_end : std_logic;
+  signal test_msg : string(1 to 80);
+  signal test_pass : boolean;
 
-BEGIN
-	tb_ut : ENTITY work.tb_pulse_ext
-        GENERIC MAP(
-            g_extension => g_extension
-        )
-		PORT MAP(
-			o_clk => clk,
-			o_tb_end => tb_end,
-			o_test_msg => test_msg,
-			o_test_pass => test_pass
-		);
+begin
+  tb_ut : entity work.tb_pulse_ext
+    generic map(
+      g_extension => g_extension
+    )
+    port map
+    (
+      o_clk => clk,
+      o_tb_end => tb_end,
+      o_test_msg => test_msg,
+      o_test_pass => test_pass
+    );
 
-	p_vunit : PROCESS
-	BEGIN
-		test_runner_setup(runner, runner_cfg);
-		wait until tb_end = '1';
-		test_runner_cleanup(runner);
-		wait;
-	END PROCESS;
+  p_vunit : process
+  begin
+    test_runner_setup(runner, runner_cfg);
+    wait until tb_end = '1';
+    test_runner_cleanup(runner);
+    wait;
+  end process;
 
-	p_verify : PROCESS(clk)
-	BEGIN
-		IF rising_edge(clk) THEN
-			check(test_pass, "Test Failed: " & test_msg);
-		END IF;
-	END PROCESS;
-END tb;
+  p_verify : process (clk)
+  begin
+    if rising_edge(clk) then
+      check(test_pass, "Test Failed: " & test_msg);
+    end if;
+  end process;
+end tb;

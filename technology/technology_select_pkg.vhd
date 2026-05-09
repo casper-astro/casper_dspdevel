@@ -35,5 +35,5 @@ PACKAGE technology_select_pkg IS
   constant c_tech_versal             : INTEGER := 3;   -- For use with Xilinx Versal
 
   --CONSTANT c_tech_select_default : INTEGER := c_tech_stratixiv;
-  CONSTANT c_tech_select_default : INTEGER := c_tech_xpm;
+  CONSTANT c_tech_select_default : INTEGER := c_tech_stratixiv;
 END technology_select_pkg;

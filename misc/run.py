@@ -131,7 +131,8 @@ for bit_w_val, input_v in product(bit_w, input_val):
         generics=dict(g_dat_w = bit_w_val, g_dat_val = input_v)
     )
 
-for pulse_extension in [1] + random.sample(range(2,10), 1):
+# for pulse_extension in [1] + random.sample(range(2,10), 1):
+for pulse_extension in [2,3,4]:
     pulse_ext_config_name = "PULSE_EXT: extension=%d" % (pulse_extension)
     PULSE_EXT.add_config(
         name = pulse_ext_config_name,

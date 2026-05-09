@@ -246,7 +246,7 @@ this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_reorder_sepa_pip
 this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_r2_pipe.vhd'],'casper_wb_fft_lib');
 this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_sepa_wide.vhd'],'casper_wb_fft_lib');
 this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_r2_wide.vhd'],'casper_wb_fft_lib');
-this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_wide_unit_control.vhd'],'casper_wb_fft_lib');
+%this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_wide_unit_control.vhd'],'casper_wb_fft_lib');
 this_block.addFileToLibrary([filepath '/../../casper_wb_fft/fft_wide_unit.vhd'],'casper_wb_fft_lib');
 this_block.addFileToLibrary([filepath '/../../ip_xpm/mult/ip_cmult_rtl_3dsp.vhd'],'ip_xpm_mult_lib');
 this_block.addFileToLibrary([filepath '/../../ip_xpm/mult/ip_cmult_rtl_4dsp.vhd'],'ip_xpm_mult_lib');
